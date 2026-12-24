@@ -34,6 +34,11 @@ export default function Admin() {
       if (user?.role === "admin") { setOk(true); loadReports(); loadSettings(); }
       else window.location.replace("/admin/hyr");
     }).catch(() => window.location.replace("/admin/hyr"));
+
+    const interval = setInterval(() => {
+      api("/api/auth").then(({ user }) => { if (user?.role === "admin") loadReports(); });
+    }, 30000);
+    return () => clearInterval(interval);
   }, [loadReports, loadSettings]);
 
   const toast = (t, isErr = false) => { isErr ? setErr(t) : setMsg(t); setTimeout(() => { setMsg(""); setErr(""); }, 3800); };
@@ -57,10 +62,12 @@ export default function Admin() {
   );
 
   const s = rep.summary;
-  const filtered = rep.appts.filter((a) =>
+  const pendingCount = rep.byStatus.find((x) => x.status === "pending")?.count || 0;
+  const filtered = rep.appts
+    .filter((a) =>
     (statusFilter === "all" || a.status === statusFilter) &&
     [a.name, a.phone, a.email, a.ref, doctor(a.did)?.name, service(a.sid)?.name, a.dl].join(" ").toLowerCase().includes(q.toLowerCase())
-  );
+  ).sort((a, b) => (a.status === "pending" ? -1 : 1) - (b.status === "pending" ? -1 : 1));
   const clients = rep.patients.filter((c) => [c.name, c.email, c.phone].join(" ").toLowerCase().includes(q.toLowerCase()));
   const maxChart = Math.max(1, ...rep.monthly.map((m) => chartMode === "revenue" ? m.revenue : m.appointments));
   const totalStatus = Math.max(1, rep.byStatus.reduce((n, x) => n + x.count, 0));
@@ -101,8 +108,22 @@ export default function Admin() {
       </div>
 
       <div className="tabs" style={{ background: "var(--navy)", border: 0 }}>
-        {TABS.map(([id, label]) => <button key={id} className={tab === id ? "sel" : ""} onClick={() => { setTab(id); setErr(""); }}>{label}</button>)}
+        {TABS.map(([id, label]) => <button key={id} className={tab === id ? "sel" : ""} onClick={() => { setTab(id); if (id === "terminet") setStatusFilter("pending"); setErr(""); }}>{label}</button>)}
       </div>
+
+      {pendingCount > 0 && (
+        <button
+          type="button"
+          className="card"
+          style={{ width: "100%", textAlign: "left", borderColor: "var(--gold)", background: "var(--warn-bg)", cursor: "pointer" }}
+          onClick={() => { setStatusFilter("pending"); setTab("terminet"); }}
+        >
+          <div className="spread" style={{ alignItems: "center" }}>
+            <div><b style={{ color: "var(--warn)" }}>{pendingCount} rezervime po presin konfirmim</b><p className="mu" style={{ margin: 0 }}>Kliko këtu për të parë dhe aprovuar terminet e reja.</p></div>
+            <span className="more">Shiko →</span>
+          </div>
+        </button>
+      )}
 
       {tab === "permbledhje" && (
         <div className="panelGrid">
