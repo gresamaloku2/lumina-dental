@@ -144,7 +144,6 @@ h3{font-size:1.05rem;margin:0 0 8px;color:var(--navy)}
 .heroCard span{font-size:.82rem;color:#d2e6f2}
 .statusPill{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:6px 12px;font-size:.76rem;font-weight:700;
   background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.2)}
-.statusPill:before{content:"";width:7px;height:7px;border-radius:50%;background:#52e3a4;box-shadow:0 0 0 3px rgba(82,227,164,.2)}
 
 /* Photography */
 .photo{position:relative;overflow:hidden;border-radius:16px;background:linear-gradient(135deg,var(--navy-soft),var(--teal-soft))}
@@ -203,7 +202,7 @@ textarea{min-height:96px;resize:vertical}
 .note{font-style:italic;color:var(--mu)}
 .badge{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:.75rem;font-weight:800;
   letter-spacing:.04em;text-transform:uppercase;background:var(--teal-soft);color:var(--teal-dark)}
-.badge.navy{background:var(--navy-soft);color:var(--navy)}
+.badge.navy{background:var(--navy-soft);color:var,--navy}
 .statusTag{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;font-size:.76rem;font-weight:800;white-space:nowrap}
 .statusTag.pending{background:var(--warn-bg);color:var(--warn)}
 .statusTag.approved{background:var(--ok-bg);color:var(--ok)}
@@ -217,7 +216,7 @@ textarea{min-height:96px;resize:vertical}
 .st.now{border-color:var(--teal);color:var(--teal-dark)}
 .st.now span{background:var(--teal);color:#fff}
 .st.done{border-color:#7fd8c9;color:var(--ok)}
-.st.done span{background:var(--ok-bg);color:var(--ok)}
+.st.done span{background:var(--ok-bg);color:var,--ok}
 .wizard{animation:fade .3s both}
 .opt{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;font:inherit;color:var(--ink);
   background:var(--white);border:1.5px solid var(--line);border-radius:15px;padding:13px 15px;margin-bottom:9px;min-height:60px;
@@ -370,10 +369,11 @@ code{background:var(--navy-soft);padding:1px 5px;border-radius:5px;font-size:.85
 /* Responsive */
 @media (min-width:640px){
   .grid2,.grid3,.grid4{grid-template-columns:repeat(2,1fr)}
-  .photo.serviceShot{height:170px}
+  .quickActions{grid-template-columns:repeat(3,1fr)}
 }
 @media (min-width:860px){
   :root{--nav-h:0px}
+  .clientHero{grid-template-columns:1fr 320px;align-items:center;padding:28px 32px}
   .topActions{margin-left:auto}
   .topGhost,.topbtn{display:inline-flex}
   .topbtn{background:var(--teal);color:#fff;padding:11px 18px;border-radius:11px;font-weight:700;box-shadow:0 8px 18px rgba(15,184,176,.22)}
@@ -406,3 +406,17 @@ code{background:var(--navy-soft);padding:1px 5px;border-radius:5px;font-size:.85
   .grid3{grid-template-columns:repeat(3,1fr)}
   .grid4{grid-template-columns:repeat(4,1fr)}
 }
+
+/* Client dashboard */
+.clientHero{display:grid;gap:16px;padding:22px;border-radius:24px;color:#fff;background:linear-gradient(125deg,var(--navy) 0%,var(--navy-2) 58%,#0b7779 100%);box-shadow:var(--sh-lg);overflow:hidden}
+.clientHeroCopy .badge{background:rgba(255,255,255,.12);color:#bfeeed;border:1px solid rgba(255,255,255,.14)}
+.clientHero .h1{color:#fff;margin:10px 0 4px;font-size:clamp(1.55rem,5vw,2.2rem)}
+.clientHero .mu{color:#c7daea}
+.nextAppointment{padding:16px;border-radius:18px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(10px);display:flex;flex-direction:column;gap:4px}
+.nextAppointment b{font-size:1.05rem}.nextAppointment p{margin:2px 0;color:#dceaf3}.nextAppointment small{color:#abd6d6}.nextLabel{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#72ddd6}
+.emptyAppointment .btn{margin-top:8px;align-self:flex-start}
+.quickActions{display:grid;gap:10px}
+.quickAction{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:var(--sh-sm);transition:.18s ease}
+.quickAction:hover{transform:translateY(-3px);border-color:#a8dedb;box-shadow:var(--sh)}
+.quickAction>span:last-child{display:flex;flex-direction:column}.quickAction b{color:var(--navy);font-size:.9rem}.quickAction small{color:var(--mu);font-size:.78rem}
+.quickIcon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--teal-soft);color:var(--teal-dark);flex:none}

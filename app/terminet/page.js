@@ -40,6 +40,10 @@ export default function Terminet() {
     catch (e) { notify(e.message, true); }
   };
 
+  const nextUpcoming = upcoming.slice().sort((a, b) => a.startMs - b.startMs)[0];
+  const nextService = nextUpcoming ? service(nextUpcoming.sid) : null;
+  const nextDoctor = nextUpcoming ? doctor(nextUpcoming.did) : null;
+
   if (!ready || !user) return (
     <div className="wizard"><div className="skel" style={{ height: 90, marginBottom: 16 }} />{[1, 2, 3].map((i) => <div className="skel skelCard" key={i} />)}</div>
   );
@@ -47,9 +51,32 @@ export default function Terminet() {
   return (
     <section className="section shell">
       {toast && <div className="toast" style={toastErr ? { background: "var(--no)" } : undefined}>{toast}</div>}
-      <div className="shellTop">
-        <div><span className="badge">Hapësira e Klientit</span><h1 className="h1">Terminet e mia</h1><p className="mu">Shiko, ndrysho ose anulo rezervimet e tua.</p></div>
-        <Link href="/rezervo" className="btn teal wide"><Icon name="plus" size={18} /> Rezervo termin</Link>
+      <div className="clientHero">
+        <div className="clientHeroCopy">
+          <span className="badge">Hapësira e Klientit</span>
+          <h1 className="h1">Përshëndetje, {user.name?.split(" ")[0] || "pacient"}</h1>
+          <p className="mu">Këtu ke të gjitha terminet, statusin dhe mundësinë për rezervim të ri.</p>
+        </div>
+        {nextUpcoming ? (
+          <div className="nextAppointment">
+            <span className="nextLabel">Termini yt i ardhshëm</span>
+            <b>{nextService?.name || "Shërbim dentar"}</b>
+            <p>{nextUpcoming.dl} · {nextUpcoming.h}</p>
+            <small>{nextDoctor?.name || "Mjeku"} · {nextUpcoming.ref}</small>
+          </div>
+        ) : (
+          <div className="nextAppointment emptyAppointment">
+            <span className="nextLabel">Nuk ke termin të ardhshëm</span>
+            <b>Rezervo vizitën tuaj</b>
+            <Link href="/rezervo" className="btn teal small">Zgjidh termin</Link>
+          </div>
+        )}
+      </div>
+
+      <div className="quickActions">
+        <Link href="/rezervo" className="quickAction"><span className="quickIcon"><Icon name="plus" size={20} /></span><span><b>Rezervo termin</b><small>Zgjidh shërbimin dhe orën</small></span></Link>
+        <Link href="/profil" className="quickAction"><span className="quickIcon"><Icon name="user" size={20} /></span><span><b>Profili im</b><small>Të dhënat dhe preferencat</small></span></Link>
+        <Link href="/sherbimet" className="quickAction"><span className="quickIcon"><Icon name="sparkle" size={20} /></span><span><b>Shërbimet</b><small>Shiko trajtimet dhe çmimet</small></span></Link>
       </div>
 
       <div className="grid3">

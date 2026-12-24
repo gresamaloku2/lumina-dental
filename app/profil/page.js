@@ -60,6 +60,12 @@ export default function Profili() {
         <button className="btn ghost small" onClick={logout}><Icon name="logout" size={16} /> Dil nga llogaria</button>
       </div>
 
+      <div className="grid3 profileStats">
+        <div className="card statCard teal"><b>{items.filter((o) => ["pending", "approved"].includes(o.status) && o.startMs >= Date.now()).length}</b><p>Termine të ardhshme</p></div>
+        <div className="card statCard"><b>{items.filter((o) => o.status === "completed").length}</b><p>Vizita të përfunduara</p></div>
+        <div className="card statCard"><b>{items.filter((o) => ["cancelled", "rejected"].includes(o.status)).length}</b><p>Termine të anuluara</p></div>
+      </div>
+
       <div className="panelGrid">
         <form className="card" onSubmit={saveProfile}>
           <div className="moduleTitle"><h2>Të dhënat personale</h2><span className="badge navy">Modifikohet</span></div>
